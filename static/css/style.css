@@ -1,0 +1,5 @@
+body { background: #f8f9fa; }
+.container { max-width: 500px; margin: 0 auto; }
+form { background: #fff; padding: 2em; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.btn-primary { width: 100%; }
+.errorlist { color: #b94a48; margin-bottom: 1em; }

@@ -1,0 +1,101 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Django
+*.log
+*.pot
+*.pyc
+*.mo
+*.sqlite3
+*.db
+*.db-journal
+media/
+staticfiles/
+local_settings.py
+.env
+.env.*
+*.env
+
+# FastAPI
+instance/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test/coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+
+# Node/npm (if any frontend is added)
+node_modules/
+
+# Misc
+*.bak
+*.swp
+*.swo
+*.tmp
+
+# Ignore database and secrets
+*.sqlite3
+*.db
+*.db-journal
+
+# Ignore compiled files
+*.so
+
+# Ignore backup files
+*~
+
+# Ignore Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Ignore pipenv/poetry
+Pipfile.lock
+poetry.lock
+
+# Ignore mypy/mypy cache
+.mypy_cache/
+
+# Ignore coverage reports
+coverage.xml
+
+# Ignore pytest result log
+pytestdebug.log
+
+# Ignore IDEs
+.idea/
+*.iml
+
+# Ignore backup files
+*.orig
+
+# Ignore system files
+Desktop.ini
+
+# Ignore temporary files
+*.tmp
+
+# Ignore secret keys
+secret.key
+
+# Ignore migrations if needed (uncomment if you want to ignore them)
+*/migrations/*
+*/migrations/__init__.py
