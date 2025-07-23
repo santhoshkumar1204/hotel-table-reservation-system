@@ -1,0 +1,47 @@
+{% extends 'reservations/base.html' %}
+{% block title %}Reservation Confirmed | Table Booker{% endblock %}
+{% block content %}
+<div class="card shadow-sm mt-5">
+  <div class="card-body text-center">
+    <!-- Removed thank you text as requested -->
+    {% if reservation %}
+      <p class="lead">Your reservation is confirmed:</p>
+      <ul class="list-group list-group-flush mb-3">
+        <li class="list-group-item">Table: <strong>{{ reservation.table.number }}</strong></li>
+        <li class="list-group-item">Date: <strong>{{ reservation.date }}</strong></li>
+        <li class="list-group-item">Time: <strong>{{ reservation.time }}</strong></li>
+        <li class="list-group-item">Guests: <strong>{{ reservation.guests }}</strong></li>
+      </ul>
+    {% endif %}
+    <a href="/book/" class="btn btn-outline-primary mb-4">Book another table</a>
+    <hr>
+    <h4 class="mt-4">Your Reservations</h4>
+    {% if user_reservations %}
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped mt-3">
+          <thead>
+            <tr>
+              <th>Table</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Guests</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in user_reservations %}
+              <tr{% if reservation and r.id == reservation.id %} class="table-success"{% endif %}>
+                <td>{{ r.table.number }}</td>
+                <td>{{ r.date }}</td>
+                <td>{{ r.time }}</td>
+                <td>{{ r.guests }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted">You have no reservations yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

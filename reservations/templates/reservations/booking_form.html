@@ -1,0 +1,32 @@
+{% extends 'reservations/base.html' %}
+{% block title %}Book a Table | Table Booker{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="mb-4 text-center">Book a Table</h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              {{ field.label_tag }}
+              {{ field }}
+              {% if field.errors %}
+                <div class="errorlist">{{ field.errors|striptags }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+          {% endif %}
+          <button type="submit" class="btn btn-primary">Book</button>
+        </form>
+        <div class="text-center mt-3">
+          <a href="/confirmation/" class="btn btn-outline-secondary">View My Reservations</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
