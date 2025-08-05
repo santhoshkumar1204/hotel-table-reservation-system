@@ -22,23 +22,23 @@ class PersistentHashTable:
                 available = False
         if available:
             # If not found, insert the new username and password
-            self.table[index].append(f"{username}:{password}")
+            hashed_pass = self.hash_password(password) #storing hashed password in hased_pass variable
+            self.table[index].append(f"{username}:{hashed_pass}") 
             self.save_table()
             return "successfully"
         else:
             return "already"
 
     def login(self, username, password):
-        status = ""
         index = self.hash_function(username)
         for entry in self.table[index]:
-            stored_username, stored_password = entry.split(':')
+            stored_username, stored_password = entry.split(':', 1)
             if stored_username == username:
-                if stored_password == password:
-                    status = "successfully"
-                else:
-                    status = "invalid"
-        return status
+                if self.verify_password(stored_password, password):
+                    return "successfully"
+            else:
+                return "invalid"
+        return "invalid"
 
     def save_table(self):
         with open(self.filename, 'w') as f:
@@ -53,3 +53,12 @@ class PersistentHashTable:
                     if line.strip():
                         table[i] = line.strip().split(',')
         return table
+    def hash_password(self, password):
+        salt = os.urandom(16)  # Random 16-byte salt
+        return salt.hex() + ':' + hashlib.sha256(salt + password.encode()).hexdigest()
+
+    def verify_password(self, stored_hash, password_attempt):
+        salt, hashed = stored_hash.split(':')
+        rehash = hashlib.sha256(bytes.fromhex(salt) + password_attempt.encode()).hexdigest()
+        return rehash == hashed
+    
